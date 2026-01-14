@@ -18,6 +18,9 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: coupon
       TZ: Asia/Seoul
+    command:
+      - "--innodb_buffer_pool_dump_at_shutdown=0"
+      - "--innodb_buffer_pool_load_at_startup=0"
 
   mysql_reader:
     user: root
@@ -36,6 +39,9 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: coupon
       TZ: Asia/Seoul
+    command:
+      - "--innodb_buffer_pool_dump_at_shutdown=0"
+      - "--innodb_buffer_pool_load_at_startup=0"
     depends_on:
       - mysql_writer
 
