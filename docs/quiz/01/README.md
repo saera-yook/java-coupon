@@ -37,7 +37,7 @@ Workbench에서는 도커 포트 매핑 기준으로 접속했다.
 
 접속 후 Hibernate 로그에 찍힌 SQL에 실제 파라미터 값을 넣어 `EXPLAIN`을 실행했다.
 
-![](./explain.png)
+![](./images/explain.png)
 
 ### 2) Hibernate 통계 확인
 Hibernate 통계를 켜고 JDBC 실행 시간을 로그로 확인했다.
@@ -46,7 +46,7 @@ Hibernate 통계를 켜고 JDBC 실행 시간을 로그로 확인했다.
 - `logback-local.xml`에서 `org.hibernate.stat` 로그 레벨을 `DEBUG`로 확인
 - 로그에 `nanoseconds spent executing JDBC statements` 같은 문구가 출력된다.
 
-![](./hibernate_statistics.png)
+![](./images/hibernate_statistics.png)
 
 ### 3) 인덱스 설계 검토
 문제가 된 기존 인덱스:
@@ -99,4 +99,3 @@ ANALYZE TABLE member_coupon, coupon;
 - 인덱스 선행 컬럼 순서 검토
 - 통계 갱신 여부 확인 (`ANALYZE TABLE`)
 - 동시성/커넥션 풀 병목 확인
-
