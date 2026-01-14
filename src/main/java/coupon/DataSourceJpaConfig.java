@@ -51,7 +51,7 @@ public class DataSourceJpaConfig {
             @Qualifier(JPA_PROPERTY) JpaProperties jpaProperties,
             @Qualifier(HIBERNATE_PROPERTY) HibernateProperties hibernateProperties
     ) {
-        return new EntityManagerFactoryBuilder(new HibernateJpaVendorAdapter(), jpaProperties.getProperties(), null)
+        return new EntityManagerFactoryBuilder(new HibernateJpaVendorAdapter(), (dataSource) -> jpaProperties.getProperties(), null)
                 .dataSource(dataSource())
                 .properties(
                         hibernateProperties.determineHibernateProperties(jpaProperties.getProperties(),

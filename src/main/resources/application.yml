@@ -24,6 +24,7 @@ spring:
         format_sql: true
         show_sql: true
         use_sql_comments: true
+        generate_statistics: true
         hbm2ddl:
           auto: none
         connection:
